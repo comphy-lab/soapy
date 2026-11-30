@@ -46,7 +46,7 @@
   </style>
 
   <!-- Critical Meta Tags -->
-  <meta name="description" content="Simulation cases for SOAPY - Simulation Of Axisymmetric Phenomena in bubblY films">
+  <meta name="description" content="Documentation for the CoMPhy-Lab computational fluid dynamics framework.">
   <meta name="author" content="CoMPhy Lab">
   <meta name="robots" content="index, follow">
   <meta name="keywords" content="fluid dynamics, CFD, Basilisk, simulationCases, documentation">
@@ -201,9 +201,9 @@
                 <a class="logo" href="/">
                     <img src="../assets/logos/CoMPhy-Lab-no-name.png" alt="CoMPhy Lab">
                 </a>
-                <a class="documentation-button" href="/SOAPY">
+                <a class="documentation-button" href="/soapy">
                     <i class="fa-solid fa-book-open"></i>
-                    <span>SOAPY</span>
+                    <span>soapy</span>
                 </a>
             </div>
             <a class="s-header__menu-toggle" href="#0">
@@ -267,17 +267,17 @@
 <tr>
   <td class="file-icon"><span class="file-other"></span></td>
   <td class="file-link" style="padding-right: 2em;"><a href="cleanup.sh.html" class="doc-link-button">cleanup.sh</a></td>
-  <td class="file-desc">rm -rf \$1</td>
+  <td class="file-desc">if [ \$ -eq 0 ]; then echo &#x27;Error: No directory specified&#x27; echo &#x27;Usage: \$0 &#x27; exit 1 fi</td>
 </tr>
 <tr>
   <td class="file-icon"><span class="file-other"></span></td>
   <td class="file-link" style="padding-right: 2em;"><a href="Makefile.html" class="doc-link-button">Makefile</a></td>
-  <td class="file-desc">ifeq (\$(wildcard ../.projectconfig),) \$(error '../.projectconfig not found') endif BASILISK := \$(shell . ../.proje...</td>
+  <td class="file-desc">ifeq (\$(wildcard ../.projectconfig),) \$(error &#x27;../.projectconfig not found&#x27;) endif BASILISK := \$(shell . ../.proje...</td>
 </tr>
 <tr>
   <td class="file-icon"><span class="file-other"></span></td>
   <td class="file-link" style="padding-right: 2em;"><a href="runCases.sh.html" class="doc-link-button">runCases.sh</a></td>
-  <td class="file-desc">ORIGDIR=\$(pwd) mkdir -p \$1 cp \$1.c \$1/ cd \$1 CC99='mpicc -std=c99' qcc -Wall -O2 -DMPI=1 -disable-dimensions -I\...</td>
+  <td class="file-desc">ORIGDIR=\$(pwd) mkdir -p \$1 cp \$1.c \$1/ cd \$1 CC99=&#x27;mpicc -std=c99&#x27; qcc -Wall -O2 -DMPI=1 -disable-dimensions -I\...</td>
 </tr>
 <tr>
   <td class="file-icon"><span class="file-c"></span></td>
@@ -332,7 +332,7 @@
               <a href="https://bsky.app/profile/comphy-lab.org" target="_blank" rel="noopener noreferrer" aria-label="Bluesky Profile">
                 <i class="fa-brands fa-bluesky" style="font-size: 2.5em; color: white;"></i>
               </a>
-              <a href="https://github.com/comphy-lab/SOAPY" class="edit-link" aria-label="Edit this page on GitHub">
+              <a href="https://github.com/comphy-lab/soapy" class="edit-link" aria-label="Edit this page on GitHub">
                 <i class="fa-brands fa-github"></i> Edit this page
               </a>
             </div>

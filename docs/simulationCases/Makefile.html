@@ -16,7 +16,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="base-url" content="..">
   <title>simulationCases/Makefile | SOAPY - Simulation Of Axisymmetric Phenomena in bubblY films</title>
-
+  
   <!-- Critical CSS for fastest paint -->
   <style>
       .s-intro__title {
@@ -26,19 +26,19 @@
       .s-header {
           visibility: visible;
       }
-
+      
       /* Ensure theme toggle properly styled immediately */
       .theme-toggle {
           background-color: var(--color-background);
           color: var(--color-text);
       }
-
+      
       /* Control SVG visibility based on theme */
       [data-theme="dark"] .theme-toggle-icon.sun,
       :root:not([data-theme="dark"]) .theme-toggle-icon.moon {
           display: block;
       }
-
+      
       [data-theme="dark"] .theme-toggle-icon.moon,
       :root:not([data-theme="dark"]) .theme-toggle-icon.sun {
           display: none;
@@ -46,7 +46,7 @@
   </style>
 
   <!-- Critical Meta Tags -->
-  <meta name="description" content="ifeq (\$(wildcard ../.projectconfig),) \$(error '../.projectconfig not found') endif BASILISK := \$(shell . ../.projectconfig && echo \$\$BASILISK) CFLAGS +=...">
+  <meta name="description" content="ifeq (\$(wildcard ../.projectconfig),) \$(error &#x27;../.projectconfig not found&#x27;) endif BASILISK := \$(shell . ../.projectconfig &amp;&amp; echo \$\$BASILISK) CFLAGS +=...">
   <meta name="author" content="CoMPhy Lab">
   <meta name="robots" content="index, follow">
   <meta name="keywords" content="makefile">
@@ -99,7 +99,7 @@
   <!-- MathJax safe mode with links off: maths in page text cannot create links of any kind -->
   <script>window.MathJax = {loader: {load: ['ui/safe']}, options: {safeOptions: {allow: {URLs: 'none'}}}};</script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha384-Wuix6BuhrWbjDBs24bXrjf4ZQ5aFeFWBuKkFekO2t8xFU0iNaLQfp2K6/1Nxveei" crossorigin="anonymous" id="MathJax-script"></script>
-
+  
   <!-- Optimize page load performance -->
   <script>
     // Preconnect to critical domains
@@ -107,21 +107,21 @@
       'https://cdnjs.cloudflare.com',
       'https://cdn.jsdelivr.net'
     ];
-
+    
     preconnectDomains.forEach(domain => {
       const link = document.createElement('link');
       link.rel = 'preconnect';
       link.href = domain;
       link.crossOrigin = 'anonymous';
       document.head.appendChild(link);
-
+      
       // Also add DNS prefetch as fallback
       const dnsLink = document.createElement('link');
       dnsLink.rel = 'dns-prefetch';
       dnsLink.href = domain;
       document.head.appendChild(dnsLink);
     });
-
+    
     // Detect when document is fully loaded to remove preloader
     window.addEventListener('load', function() {
       const preloader = document.getElementById('preloader');
@@ -148,11 +148,11 @@
         document.head.appendChild(link);
         return link;
       }
-
+      
       // Check if we're on localhost
       if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
         // Use hardcoded version numbers for reliable loading
-
+        
         // Load Font Awesome using multiple CDNs to maximize reliability for local development
         loadStylesheet('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css');
         // Backup CDN if the first one fails
@@ -173,7 +173,7 @@
       // Mark page as JS-enabled and manage transitions
       document.documentElement.classList.remove('no-js');
       document.documentElement.classList.add('js');
-
+      
       // Allow CSS transitions after initial load to prevent transition flashes
       window.addEventListener('DOMContentLoaded', () => {
           setTimeout(() => {
@@ -181,9 +181,10 @@
           }, 100); // Short delay to ensure DOM is ready
       });
   </script>
+  <meta name="comphy-docs-sanitiser" content="1">
 </head>
 <body id="top">
-<script>window.repoName = "SOAPY";</script>
+<script>window.repoName = "soapy";</script>
 
 
     <!-- Preloader with theme variables applied -->
@@ -203,9 +204,9 @@
                 <a class="logo" href="/">
                     <img src="../assets/logos/CoMPhy-Lab-no-name.png" alt="CoMPhy Lab">
                 </a>
-                <a class="documentation-button" href="/SOAPY">
+                <a class="documentation-button" href="/soapy">
                     <i class="fa-solid fa-book-open"></i>
-                    <span>SOAPY</span>
+                    <span>soapy</span>
                 </a>
             </div>
             <a class="s-header__menu-toggle" href="#0">
@@ -259,38 +260,38 @@
 
         <!-- Main content -->
         <main class="content">
-
+            
             <div class="page-content">
-
+                
                                 <h1 class="page-title">simulationCases/Makefile</h1>
-
-
+                
+                                
                                 <div class="raw-file-button-container">
-                    <a href="https://github.com/comphy-lab/SOAPY/raw/main/simulationCases/Makefile" class="raw-file-button" target="_blank" rel="noopener noreferrer">
+                    <a href="https://github.com/comphy-lab/soapy/raw/main/simulationCases/Makefile" class="raw-file-button" target="_blank" rel="noopener noreferrer">
                         <i class="fa-brands fa-github"></i> See raw file
                     </a>
                 </div>
-
+                
                 <h1 id="makefile">Makefile</h1>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Check if .project_config exists</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">ifeq</span> <span class="er">(</span><span class="ex">\$</span><span class="er">(</span><span class="ex">wildcard</span> ../.project_config<span class="kw">)</span><span class="ex">,</span><span class="kw">)</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="ex">\$</span><span class="er">(</span><span class="ex">error</span> <span class="st">&quot;../.project_config not found&quot;</span><span class="kw">)</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">endif</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">BASILISK</span> := <span class="dt">\$</span><span class="er">(</span><span class="ex">shell</span> . ../.project_config <span class="kw">&amp;&amp;</span> <span class="bu">echo</span> <span class="dt">\$\$</span>BASILISK<span class="kw">)</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="ex">CFLAGS</span> += <span class="at">-O2</span> <span class="at">-disable-dimensions</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="ex">CFLAGS</span> += <span class="at">-I\$</span><span class="er">(</span><span class="ex">PWD</span><span class="kw">)</span><span class="ex">/src-local</span> <span class="at">-I\$</span><span class="er">(</span><span class="ex">PWD</span><span class="kw">)</span><span class="ex">/../src-local</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Fix permissions for runtest script</span></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="ex">fix-permissions:</span></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="ex">@chmod</span> +x <span class="dt">\$</span><span class="er">(</span><span class="ex">BASILISK</span><span class="kw">)</span><span class="ex">/src/runtest</span></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Make all test targets depend on fix-permissions</span></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="ex">%.tst:</span> fix-permissions</span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="ex">include</span> <span class="dt">\$</span><span class="er">(</span><span class="ex">BASILISK</span><span class="kw">)</span><span class="ex">/Makefile.defs</span></span></code></pre></div></div>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># Check if .project_config exists</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="ex">ifeq</span> <span class="er">(</span><span class="ex">\$</span><span class="er">(</span><span class="ex">wildcard</span> ../.project_config<span class="kw">)</span><span class="ex">,</span><span class="kw">)</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="ex">\$</span><span class="er">(</span><span class="ex">error</span> <span class="st">"../.project_config not found"</span><span class="kw">)</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="ex">endif</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="ex">BASILISK</span> := <span class="dt">\$</span><span class="er">(</span><span class="ex">shell</span> . ../.project_config <span class="kw">&amp;&amp;</span> <span class="bu">echo</span> <span class="dt">\$\$</span>BASILISK<span class="kw">)</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="ex">CFLAGS</span> += <span class="at">-O2</span> <span class="at">-disable-dimensions</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="ex">CFLAGS</span> += <span class="at">-I\$</span><span class="er">(</span><span class="ex">PWD</span><span class="kw">)</span><span class="ex">/src-local</span> <span class="at">-I\$</span><span class="er">(</span><span class="ex">PWD</span><span class="kw">)</span><span class="ex">/../src-local</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># Fix permissions for runtest script</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="ex">fix-permissions:</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="ex">@chmod</span> +x <span class="dt">\$</span><span class="er">(</span><span class="ex">BASILISK</span><span class="kw">)</span><span class="ex">/src/runtest</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># Make all test targets depend on fix-permissions</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="ex">%.tst:</span> fix-permissions</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="ex">include</span> <span class="dt">\$</span><span class="er">(</span><span class="ex">BASILISK</span><span class="kw">)</span><span class="ex">/Makefile.defs</span></span></code></pre></div></div>
+
             </div>
         </main>
 
@@ -331,7 +332,7 @@
               <a href="https://bsky.app/profile/comphy-lab.org" target="_blank" rel="noopener noreferrer" aria-label="Bluesky Profile">
                 <i class="fa-brands fa-bluesky" style="font-size: 2.5em; color: white;"></i>
               </a>
-              <a href="https://github.com/comphy-lab/SOAPY" class="edit-link" aria-label="Edit this page on GitHub">
+              <a href="https://github.com/comphy-lab/soapy" class="edit-link" aria-label="Edit this page on GitHub">
                 <i class="fa-brands fa-github"></i> Edit this page
               </a>
             </div>

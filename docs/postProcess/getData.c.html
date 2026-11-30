@@ -16,7 +16,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="base-url" content="..">
   <title>postProcess/getData.c | SOAPY - Simulation Of Axisymmetric Phenomena in bubblY films</title>
-
+  
   <!-- Critical CSS for fastest paint -->
   <style>
       .s-intro__title {
@@ -26,19 +26,19 @@
       .s-header {
           visibility: visible;
       }
-
+      
       /* Ensure theme toggle properly styled immediately */
       .theme-toggle {
           background-color: var(--color-background);
           color: var(--color-text);
       }
-
+      
       /* Control SVG visibility based on theme */
       [data-theme="dark"] .theme-toggle-icon.sun,
       :root:not([data-theme="dark"]) .theme-toggle-icon.moon {
           display: block;
       }
-
+      
       [data-theme="dark"] .theme-toggle-icon.moon,
       :root:not([data-theme="dark"]) .theme-toggle-icon.sun {
           display: none;
@@ -99,7 +99,7 @@
   <!-- MathJax safe mode with links off: maths in page text cannot create links of any kind -->
   <script>window.MathJax = {loader: {load: ['ui/safe']}, options: {safeOptions: {allow: {URLs: 'none'}}}};</script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha384-Wuix6BuhrWbjDBs24bXrjf4ZQ5aFeFWBuKkFekO2t8xFU0iNaLQfp2K6/1Nxveei" crossorigin="anonymous" id="MathJax-script"></script>
-
+  
   <!-- Optimize page load performance -->
   <script>
     // Preconnect to critical domains
@@ -107,21 +107,21 @@
       'https://cdnjs.cloudflare.com',
       'https://cdn.jsdelivr.net'
     ];
-
+    
     preconnectDomains.forEach(domain => {
       const link = document.createElement('link');
       link.rel = 'preconnect';
       link.href = domain;
       link.crossOrigin = 'anonymous';
       document.head.appendChild(link);
-
+      
       // Also add DNS prefetch as fallback
       const dnsLink = document.createElement('link');
       dnsLink.rel = 'dns-prefetch';
       dnsLink.href = domain;
       document.head.appendChild(dnsLink);
     });
-
+    
     // Detect when document is fully loaded to remove preloader
     window.addEventListener('load', function() {
       const preloader = document.getElementById('preloader');
@@ -148,11 +148,11 @@
         document.head.appendChild(link);
         return link;
       }
-
+      
       // Check if we're on localhost
       if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
         // Use hardcoded version numbers for reliable loading
-
+        
         // Load Font Awesome using multiple CDNs to maximize reliability for local development
         loadStylesheet('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css');
         // Backup CDN if the first one fails
@@ -173,7 +173,7 @@
       // Mark page as JS-enabled and manage transitions
       document.documentElement.classList.remove('no-js');
       document.documentElement.classList.add('js');
-
+      
       // Allow CSS transitions after initial load to prevent transition flashes
       window.addEventListener('DOMContentLoaded', () => {
           setTimeout(() => {
@@ -181,9 +181,10 @@
           }, 100); // Short delay to ensure DOM is ready
       });
   </script>
+  <meta name="comphy-docs-sanitiser" content="1">
 </head>
 <body id="top">
-<script>window.repoName = "SOAPY";</script>
+<script>window.repoName = "soapy";</script>
 
 
     <!-- Preloader with theme variables applied -->
@@ -203,9 +204,9 @@
                 <a class="logo" href="/">
                     <img src="../assets/logos/CoMPhy-Lab-no-name.png" alt="CoMPhy Lab">
                 </a>
-                <a class="documentation-button" href="/SOAPY">
+                <a class="documentation-button" href="/soapy">
                     <i class="fa-solid fa-book-open"></i>
-                    <span>SOAPY</span>
+                    <span>soapy</span>
                 </a>
             </div>
             <a class="s-header__menu-toggle" href="#0">
@@ -259,91 +260,85 @@
 
         <!-- Main content -->
         <main class="content">
-
+            
             <div class="page-content">
-
+                
                                 <h1 class="page-title">postProcess/getData.c</h1>
-
-
+                
+                                
                                 <div class="raw-file-button-container">
-                    <a href="https://github.com/comphy-lab/SOAPY/raw/main/postProcess/getData.c" class="raw-file-button" target="_blank" rel="noopener noreferrer">
+                    <a href="https://github.com/comphy-lab/soapy/raw/main/postProcess/getData.c" class="raw-file-button" target="_blank" rel="noopener noreferrer">
                         <i class="fa-brands fa-github"></i> See raw file
                     </a>
                 </div>
+                
+                <h1 id="getdata.c">getData.c</h1>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co">/**</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># Simulation Data Extraction</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co">Extract and interpolate field data from Basilisk snapshots onto a regular grid.</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co">- **Author**: Vatsal Sanjay (vatsalsy</span><span class="an">@comphy-lab.org)</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co">- **Lab**: CoMPhy Lab, Physics of Fluids Department</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co">- **Updated**: March 8,</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co">## Usage</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co">```bash</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co">./getData </span><span class="kw">&lt;filename&gt;</span><span class="co"> </span><span class="kw">&lt;xmin&gt;</span><span class="co"> </span><span class="kw">&lt;ymin&gt;</span><span class="co"> </span><span class="kw">&lt;xmax&gt;</span><span class="co"> </span><span class="kw">&lt;ymax&gt;</span><span class="co"> </span><span class="kw">&lt;ny&gt;</span></span></code></pre></div></div>
+<p>Output: Grid data (x, y, field_values) to stderr */</p>
+<p>#include “utils.h” #include “output.h”</p>
+<p>/** VOF and velocity fields */ scalar f[]; vector u[];</p>
+<p>/** Command-line parameters */ char filename[80]; int nx, ny, len;
+double xmin, ymin, xmax, ymax, Deltax, Deltay;</p>
+<p>/** Temperature field and scalar list <em>/ scalar T[]; scalar </em>
+list = NULL;</p>
+<p>/** ## Main Function</p>
+<p>Extract simulation data and interpolate onto a regular grid.</p>
+<h3 id="parameters">Parameters</h3>
+<ul>
+<li><code>filename</code>: Simulation snapshot file</li>
+<li><code>xmin</code>, <code>ymin</code>: Lower bounds of extraction
+region</li>
+<li><code>xmax</code>, <code>ymax</code>: Upper bounds of extraction
+region<br>
+</li>
+<li><code>ny</code>: Number of grid points in y-direction</li>
+</ul>
+<h3 id="process">Process</h3>
+<ol type="1">
+<li>Parse arguments and validate input</li>
+<li>Load simulation and normalize T field</li>
+<li>Create uniform grid with spacing Deltay</li>
+<li>Interpolate fields onto grid points</li>
+<li>Output grid data to stderr <em>/ int main(int a, char const
+</em>arguments[]) { if (a != 7) { fprintf(stderr, “Error: Expected 6
+arguments”); fprintf(stderr, “Usage: %s    
+ ”, arguments[0]); return 1; }</li>
+</ol>
+<p>sprintf(filename, “%s”, arguments[1]); xmin = atof(arguments[2]);
+ymin = atof(arguments[3]); xmax = atof(arguments[4]); ymax =
+atof(arguments[5]); ny = atoi(arguments[6]);</p>
+<p>list = list_add(list, T);</p>
+<p>/* Load simulation */ restore(file = filename);</p>
+<p>/* Normalize T by maximum value <em>/ double maxT = statsf(T).max;
+foreach() { T[] </em>= 1e0/maxT; }</p>
+<p>FILE * fp = ferr;</p>
+<p>/* Calculate grid parameters */ Deltay = (double)((ymax-ymin)/(ny));
+nx = (int)((xmax - xmin)/Deltay); Deltax = (double)((xmax-xmin)/(nx));
+len = list_len(list);</p>
+<p>/* Allocate and fill interpolation matrix <em>/ double <strong> field
+= (double </strong>) matrix_new(nx, ny+1, len</em>sizeof(double));</p>
+<p>for (int i = 0; i &lt; nx; i++) { double x = Deltax<em>(i+1./2) +
+xmin; for (int j = 0; j &lt; ny; j++) { double y = Deltay</em>(j+1./2) +
+ymin; int k = 0; for (scalar s in list) { field[i][len*j + k++] =
+interpolate(s, x, y); } } }</p>
+<p>/* Output interpolated data <em>/ for (int i = 0; i &lt; nx; i++) {
+double x = Deltax</em>(i+1./2) + xmin; for (int j = 0; j &lt; ny; j++) {
+double y = Deltay*(j+1./2) + ymin; fprintf(fp, “%g %g”, x, y); int k =
+0; for (scalar s in list) { fprintf(fp, ” %g”, field[i][len*j + k++]); }
+fputc(‘’, fp); } }</p>
+<p>fflush(fp); matrix_free(field); } ```</p>
 
-                <h1 id="simulation-data-extraction">Simulation Data
-                Extraction</h1>
-                <p>Extract and interpolate field data from Basilisk
-                snapshots onto a regular grid.</p>
-                <ul>
-                <li><strong>Author</strong>: Vatsal Sanjay
-                (vatsalsy@comphy-lab.org)</li>
-                <li><strong>Lab</strong>: CoMPhy Lab, Physics of Fluids
-                Department</li>
-                <li><strong>Updated</strong>: March 8, 2025</li>
-                </ul>
-                <h2 id="usage">Usage</h2>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./getData</span> <span class="op">&lt;</span>filename<span class="op">&gt;</span> <span class="op">&lt;</span>xmin<span class="op">&gt;</span> <span class="op">&lt;</span>ymin<span class="op">&gt;</span> <span class="op">&lt;</span>xmax<span class="op">&gt;</span> <span class="op">&lt;</span>ymax<span class="op">&gt;</span> <span class="op">&lt;</span>ny<span class="op">&gt;</span></span></code></pre></div></div>
-                <p>Output: Grid data (x, y, field_values) to stderr</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><a href="http://basilisk.fr/src/utils.h" title="Link to Basilisk source for utils.h"><span class="im">"utils.h"</span></a></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><a href="http://basilisk.fr/src/output.h" title="Link to Basilisk source for output.h"><span class="im">"output.h"</span></a><span class="pp"></span></span></code></pre></div></div>
-                <p>VOF and velocity fields</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>scalar f<span class="op">[];</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>vector u<span class="op">[];</span></span></code></pre></div></div>
-                <p>Command-line parameters</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="dt">char</span> filename<span class="op">[</span><span class="dv">80</span><span class="op">];</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> nx<span class="op">,</span> ny<span class="op">,</span> len<span class="op">;</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="dt">double</span> xmin<span class="op">,</span> ymin<span class="op">,</span> xmax<span class="op">,</span> ymax<span class="op">,</span> Deltax<span class="op">,</span> Deltay<span class="op">;</span></span></code></pre></div></div>
-                <p>Temperature field and scalar list</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>scalar T<span class="op">[];</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>scalar <span class="op">*</span> list <span class="op">=</span> NULL<span class="op">;</span></span></code></pre></div></div>
-                <h2 id="main-function">Main Function</h2>
-                <p>Extract simulation data and interpolate onto a
-                regular grid.</p>
-                <h3 id="parameters">Parameters</h3>
-                <ul>
-                <li><code>filename</code>: Simulation snapshot file</li>
-                <li><code>xmin</code>, <code>ymin</code>: Lower bounds
-                of extraction region</li>
-                <li><code>xmax</code>, <code>ymax</code>: Upper bounds
-                of extraction region<br />
-                </li>
-                <li><code>ny</code>: Number of grid points in
-                y-direction</li>
-                </ul>
-                <h3 id="process">Process</h3>
-                <ol type="1">
-                <li>Parse arguments and validate input</li>
-                <li>Load simulation and normalize T field</li>
-                <li>Create uniform grid with spacing Deltay</li>
-                <li>Interpolate fields onto grid points</li>
-                <li>Output grid data to stderr</li>
-                </ol>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> main<span class="op">(</span><span class="dt">int</span> a<span class="op">,</span> <span class="dt">char</span> <span class="dt">const</span> <span class="op">*</span>arguments<span class="op">[])</span> <span class="op">{</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>a <span class="op">!=</span> <span class="dv">7</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">&quot;Error: Expected 6 arguments</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">&quot;Usage: </span><span class="sc">%s</span><span class="st"> &lt;filename&gt; &lt;xmin&gt; &lt;ymin&gt; &lt;xmax&gt; &lt;ymax&gt; &lt;ny&gt;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>            arguments<span class="op">[</span><span class="dv">0</span><span class="op">]);</span></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>  sprintf<span class="op">(</span>filename<span class="op">,</span> <span class="st">&quot;</span><span class="sc">%s</span><span class="st">&quot;</span><span class="op">,</span> arguments<span class="op">[</span><span class="dv">1</span><span class="op">]);</span></span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>  xmin <span class="op">=</span> atof<span class="op">(</span>arguments<span class="op">[</span><span class="dv">2</span><span class="op">]);</span> ymin <span class="op">=</span> atof<span class="op">(</span>arguments<span class="op">[</span><span class="dv">3</span><span class="op">]);</span></span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>  xmax <span class="op">=</span> atof<span class="op">(</span>arguments<span class="op">[</span><span class="dv">4</span><span class="op">]);</span> ymax <span class="op">=</span> atof<span class="op">(</span>arguments<span class="op">[</span><span class="dv">5</span><span class="op">]);</span></span>
-<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>  ny <span class="op">=</span> atoi<span class="op">(</span>arguments<span class="op">[</span><span class="dv">6</span><span class="op">]);</span></span>
-<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>  list <span class="op">=</span> list_add<span class="op">(</span>list<span class="op">,</span> T<span class="op">);</span></span>
-<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>  <span class="co">/* Load simulation */</span></span>
-<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>  restore<span class="op">(</span>file <span class="op">=</span> filename<span class="op">);</span></span>
-<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>  <span class="co">/* Normalize T by maximum value */</span></span></code></pre></div></div>
             </div>
         </main>
 
@@ -384,7 +379,7 @@
               <a href="https://bsky.app/profile/comphy-lab.org" target="_blank" rel="noopener noreferrer" aria-label="Bluesky Profile">
                 <i class="fa-brands fa-bluesky" style="font-size: 2.5em; color: white;"></i>
               </a>
-              <a href="https://github.com/comphy-lab/SOAPY" class="edit-link" aria-label="Edit this page on GitHub">
+              <a href="https://github.com/comphy-lab/soapy" class="edit-link" aria-label="Edit this page on GitHub">
                 <i class="fa-brands fa-github"></i> Edit this page
               </a>
             </div>

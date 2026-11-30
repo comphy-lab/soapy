@@ -16,7 +16,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="base-url" content="..">
   <title>postProcess/getFacet.c | SOAPY - Simulation Of Axisymmetric Phenomena in bubblY films</title>
-
+  
   <!-- Critical CSS for fastest paint -->
   <style>
       .s-intro__title {
@@ -26,19 +26,19 @@
       .s-header {
           visibility: visible;
       }
-
+      
       /* Ensure theme toggle properly styled immediately */
       .theme-toggle {
           background-color: var(--color-background);
           color: var(--color-text);
       }
-
+      
       /* Control SVG visibility based on theme */
       [data-theme="dark"] .theme-toggle-icon.sun,
       :root:not([data-theme="dark"]) .theme-toggle-icon.moon {
           display: block;
       }
-
+      
       [data-theme="dark"] .theme-toggle-icon.moon,
       :root:not([data-theme="dark"]) .theme-toggle-icon.sun {
           display: none;
@@ -99,7 +99,7 @@
   <!-- MathJax safe mode with links off: maths in page text cannot create links of any kind -->
   <script>window.MathJax = {loader: {load: ['ui/safe']}, options: {safeOptions: {allow: {URLs: 'none'}}}};</script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha384-Wuix6BuhrWbjDBs24bXrjf4ZQ5aFeFWBuKkFekO2t8xFU0iNaLQfp2K6/1Nxveei" crossorigin="anonymous" id="MathJax-script"></script>
-
+  
   <!-- Optimize page load performance -->
   <script>
     // Preconnect to critical domains
@@ -107,21 +107,21 @@
       'https://cdnjs.cloudflare.com',
       'https://cdn.jsdelivr.net'
     ];
-
+    
     preconnectDomains.forEach(domain => {
       const link = document.createElement('link');
       link.rel = 'preconnect';
       link.href = domain;
       link.crossOrigin = 'anonymous';
       document.head.appendChild(link);
-
+      
       // Also add DNS prefetch as fallback
       const dnsLink = document.createElement('link');
       dnsLink.rel = 'dns-prefetch';
       dnsLink.href = domain;
       document.head.appendChild(dnsLink);
     });
-
+    
     // Detect when document is fully loaded to remove preloader
     window.addEventListener('load', function() {
       const preloader = document.getElementById('preloader');
@@ -148,11 +148,11 @@
         document.head.appendChild(link);
         return link;
       }
-
+      
       // Check if we're on localhost
       if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
         // Use hardcoded version numbers for reliable loading
-
+        
         // Load Font Awesome using multiple CDNs to maximize reliability for local development
         loadStylesheet('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css');
         // Backup CDN if the first one fails
@@ -173,7 +173,7 @@
       // Mark page as JS-enabled and manage transitions
       document.documentElement.classList.remove('no-js');
       document.documentElement.classList.add('js');
-
+      
       // Allow CSS transitions after initial load to prevent transition flashes
       window.addEventListener('DOMContentLoaded', () => {
           setTimeout(() => {
@@ -181,9 +181,10 @@
           }, 100); // Short delay to ensure DOM is ready
       });
   </script>
+  <meta name="comphy-docs-sanitiser" content="1">
 </head>
 <body id="top">
-<script>window.repoName = "SOAPY";</script>
+<script>window.repoName = "soapy";</script>
 
 
     <!-- Preloader with theme variables applied -->
@@ -203,9 +204,9 @@
                 <a class="logo" href="/">
                     <img src="../assets/logos/CoMPhy-Lab-no-name.png" alt="CoMPhy Lab">
                 </a>
-                <a class="documentation-button" href="/SOAPY">
+                <a class="documentation-button" href="/soapy">
                     <i class="fa-solid fa-book-open"></i>
-                    <span>SOAPY</span>
+                    <span>soapy</span>
                 </a>
             </div>
             <a class="s-header__menu-toggle" href="#0">
@@ -259,70 +260,59 @@
 
         <!-- Main content -->
         <main class="content">
-
+            
             <div class="page-content">
-
+                
                                 <h1 class="page-title">postProcess/getFacet.c</h1>
-
-
+                
+                                
                                 <div class="raw-file-button-container">
-                    <a href="https://github.com/comphy-lab/SOAPY/raw/main/postProcess/getFacet.c" class="raw-file-button" target="_blank" rel="noopener noreferrer">
+                    <a href="https://github.com/comphy-lab/soapy/raw/main/postProcess/getFacet.c" class="raw-file-button" target="_blank" rel="noopener noreferrer">
                         <i class="fa-brands fa-github"></i> See raw file
                     </a>
                 </div>
+                
+                <h1 id="getfacet.c">getFacet.c</h1>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co">/**</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># Facet Extraction Utility</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co">Extract interface facets from Basilisk simulation files.</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co">- **Author**: Vatsal Sanjay (vatsalsy</span><span class="an">@comphy-lab.org)</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co">- **Lab**: CoMPhy Lab, Physics of Fluids Department</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co">- **Updated**: March 8,</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co">## Usage</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co">```bash</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co">./getFacets </span><span class="kw">&lt;simulation_file&gt;</span></span></code></pre></div></div>
+<p>Output: Facet data to stderr */</p>
+<p>#include “utils.h” #include “output.h” #include “fractions.h”</p>
+<p>/** VOF fraction field */ scalar f[];</p>
+<p>/** Input filename buffer */ char filename[80];</p>
+<p>/** ## Main Function</p>
+<p>Extract facets from a saved simulation state.</p>
+<h3 id="parameters">Parameters</h3>
+<ul>
+<li><code>argc</code>: Argument count</li>
+<li><code>argv</code>: Command-line arguments
+<ul>
+<li><code>argv[1]</code>: Simulation file path</li>
+</ul></li>
+</ul>
+<h3 id="process">Process</h3>
+<ol type="1">
+<li>Validate arguments</li>
+<li>Load simulation file</li>
+<li>Extract facets from VOF field</li>
+<li>Output to stderr <em>/ int main(int argc, char </em>argv[]) { if
+(argc != 2) { fprintf(stderr, “Usage: %s ”, argv[0]);
+return 1; }</li>
+</ol>
+<p>snprintf(filename, sizeof(filename), “%s”, argv[1]); restore(file =
+filename);</p>
+<p>FILE * fp = ferr; output_facets(f, fp);</p>
+<p>fflush(fp); fclose(fp); } ```</p>
 
-                <h1 id="facet-extraction-utility">Facet Extraction
-                Utility</h1>
-                <p>Extract interface facets from Basilisk simulation
-                files.</p>
-                <ul>
-                <li><strong>Author</strong>: Vatsal Sanjay
-                (vatsalsy@comphy-lab.org)</li>
-                <li><strong>Lab</strong>: CoMPhy Lab, Physics of Fluids
-                Department</li>
-                <li><strong>Updated</strong>: March 8, 2025</li>
-                </ul>
-                <h2 id="usage">Usage</h2>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./getFacet</span> <span class="op">&lt;</span>simulation_file<span class="op">&gt;</span></span></code></pre></div></div>
-                <p>Output: Facet data to stderr</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><a href="http://basilisk.fr/src/utils.h" title="Link to Basilisk source for utils.h"><span class="im">"utils.h"</span></a></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><a href="http://basilisk.fr/src/output.h" title="Link to Basilisk source for output.h"><span class="im">"output.h"</span></a></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><a href="http://basilisk.fr/src/fractions.h" title="Link to Basilisk source for fractions.h"><span class="im">"fractions.h"</span></a><span class="pp"></span></span></code></pre></div></div>
-                <p>VOF fraction field</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>scalar f<span class="op">[];</span></span></code></pre></div></div>
-                <p>Input filename buffer</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="dt">char</span> filename<span class="op">[</span><span class="dv">80</span><span class="op">];</span></span></code></pre></div></div>
-                <h2 id="main-function">Main Function</h2>
-                <p>Extract facets from a saved simulation state.</p>
-                <h3 id="parameters">Parameters</h3>
-                <ul>
-                <li><code>a</code>: Argument count</li>
-                <li><code>arguments</code>: Command-line arguments
-                <ul>
-                <li><code>arguments[1]</code>: Simulation file path</li>
-                </ul></li>
-                </ul>
-                <h3 id="process">Process</h3>
-                <ol type="1">
-                <li>Load simulation file</li>
-                <li>Extract facets from VOF field</li>
-                <li>Output to stderr</li>
-                </ol>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> main<span class="op">(</span><span class="dt">int</span> a<span class="op">,</span> <span class="dt">char</span> <span class="dt">const</span> <span class="op">*</span>arguments<span class="op">[])</span> <span class="op">{</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  sprintf<span class="op">(</span>filename<span class="op">,</span> <span class="st">&quot;</span><span class="sc">%s</span><span class="st">&quot;</span><span class="op">,</span> arguments<span class="op">[</span><span class="dv">1</span><span class="op">]);</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  restore<span class="op">(</span>file <span class="op">=</span> filename<span class="op">);</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">FILE</span> <span class="op">*</span> fp <span class="op">=</span> ferr<span class="op">;</span></span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  output_facets<span class="op">(</span>f<span class="op">,</span> fp<span class="op">);</span></span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>  fflush<span class="op">(</span>fp<span class="op">);</span></span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>  fclose<span class="op">(</span>fp<span class="op">);</span></span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
             </div>
         </main>
 
@@ -363,7 +353,7 @@
               <a href="https://bsky.app/profile/comphy-lab.org" target="_blank" rel="noopener noreferrer" aria-label="Bluesky Profile">
                 <i class="fa-brands fa-bluesky" style="font-size: 2.5em; color: white;"></i>
               </a>
-              <a href="https://github.com/comphy-lab/SOAPY" class="edit-link" aria-label="Edit this page on GitHub">
+              <a href="https://github.com/comphy-lab/soapy" class="edit-link" aria-label="Edit this page on GitHub">
                 <i class="fa-brands fa-github"></i> Edit this page
               </a>
             </div>

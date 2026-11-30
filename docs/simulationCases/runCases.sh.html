@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" class="no-js">
 <head>
-  <meta charset="utf-8">
   <!-- 
     IMPORTANT: DO NOT place empty anchor tags <a></a> in this template!
     They cause JavaScript syntax errors when they appear inside script blocks.
@@ -13,6 +12,7 @@
   <!-- No-JS fallback for theme and critical theming styles -->
   <link rel="stylesheet" href="../assets/css/theme-critical.css">
 
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="base-url" content="..">
   <title>simulationCases/runCases.sh | SOAPY - Simulation Of Axisymmetric Phenomena in bubblY films</title>
@@ -46,7 +46,7 @@
   </style>
 
   <!-- Critical Meta Tags -->
-  <meta name="description" content="ORIGDIR=\$(pwd) mkdir -p \$1 cp \$1.c \$1/ cd \$1 CC99='mpicc -std=c99' qcc -Wall -O2 -DMPI=1 -disable-dimensions -I\${ORIGDIR}/src-local -I\${ORIGDIR}/../sr...">
+  <meta name="description" content="ORIGDIR=\$(pwd) mkdir -p \$1 cp \$1.c \$1/ cd \$1 CC99=&#x27;mpicc -std=c99&#x27; qcc -Wall -O2 -DMPI=1 -disable-dimensions -I\${ORIGDIR}/src-local -I\${ORIGDIR}/../sr...">
   <meta name="author" content="CoMPhy Lab">
   <meta name="robots" content="index, follow">
   <meta name="keywords" content="runcases">
@@ -181,9 +181,10 @@
           }, 100); // Short delay to ensure DOM is ready
       });
   </script>
+  <meta name="comphy-docs-sanitiser" content="1">
 </head>
 <body id="top">
-<script>window.repoName = "SOAPY";</script>
+<script>window.repoName = "soapy";</script>
 
 
     <!-- Preloader with theme variables applied -->
@@ -203,9 +204,9 @@
                 <a class="logo" href="/">
                     <img src="../assets/logos/CoMPhy-Lab-no-name.png" alt="CoMPhy Lab">
                 </a>
-                <a class="documentation-button" href="/SOAPY">
+                <a class="documentation-button" href="/soapy">
                     <i class="fa-solid fa-book-open"></i>
-                    <span>SOAPY</span>
+                    <span>soapy</span>
                 </a>
             </div>
             <a class="s-header__menu-toggle" href="#0">
@@ -266,27 +267,27 @@
                 
                                 
                                 <div class="raw-file-button-container">
-                    <a href="https://github.com/comphy-lab/SOAPY/raw/main/simulationCases/runCases.sh" class="raw-file-button" target="_blank" rel="noopener noreferrer">
+                    <a href="https://github.com/comphy-lab/soapy/raw/main/simulationCases/runCases.sh" class="raw-file-button" target="_blank" rel="noopener noreferrer">
                         <i class="fa-brands fa-github"></i> See raw file
                     </a>
                 </div>
                 
-                <h2 id="runcases.sh">runCases.sh</h2>
-                <div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/bin/bash</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Save the original directory</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="va">ORIG_DIR</span><span class="op">=</span><span class="dt">\$</span><span class="kw">(</span><span class="bu">pwd</span><span class="kw">)</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> <span class="dt">\$</span>1</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> <span class="dt">\$</span>1.c <span class="dt">\$</span>1/</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="dt">\$</span>1</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="va">CC99</span><span class="op">=</span><span class="st">&#39;mpicc -std=c99&#39;</span> <span class="ex">qcc</span> <span class="at">-Wall</span> <span class="at">-O2</span> <span class="at">-D_MPI</span><span class="op">=</span>1 <span class="at">-disable-dimensions</span> <span class="at">-I\${ORIG_DIR}</span>/src-local <span class="at">-I\${ORIG_DIR}</span>/../src-local <span class="dt">\$</span>1.c <span class="at">-o</span> <span class="dt">\$</span>1 <span class="at">-lm</span></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="ex">mpirun</span> <span class="at">-np</span> <span class="dt">\$</span>2 ./\$1</span></code></pre></div>
+                <h1 id="runcases.sh">runCases.sh</h1>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co">#!/bin/bash</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># Save the original directory</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="va">ORIG_DIR</span><span class="op">=</span><span class="dt">\$</span><span class="kw">(</span><span class="bu">pwd</span><span class="kw">)</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="fu">mkdir</span> <span class="at">-p</span> <span class="dt">\$</span>1</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="fu">cp</span> <span class="dt">\$</span>1.c <span class="dt">\$</span>1/</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="bu">cd</span> <span class="dt">\$</span>1</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="va">CC99</span><span class="op">=</span><span class="st">'mpicc -std=c99'</span> <span class="ex">qcc</span> <span class="at">-Wall</span> <span class="at">-O2</span> <span class="at">-D_MPI</span><span class="op">=</span>1 <span class="at">-disable-dimensions</span> <span class="at">-I\${ORIG_DIR}</span>/src-local <span class="at">-I\${ORIG_DIR}</span>/../src-local <span class="dt">\$</span>1.c <span class="at">-o</span> <span class="dt">\$</span>1 <span class="at">-lm</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="ex">mpirun</span> <span class="at">-np</span> <span class="dt">\$</span>2 ./\$1</span></code></pre></div></div>
+
             </div>
         </main>
 
@@ -327,7 +328,7 @@
               <a href="https://bsky.app/profile/comphy-lab.org" target="_blank" rel="noopener noreferrer" aria-label="Bluesky Profile">
                 <i class="fa-brands fa-bluesky" style="font-size: 2.5em; color: white;"></i>
               </a>
-              <a href="https://github.com/comphy-lab/SOAPY" class="edit-link" aria-label="Edit this page on GitHub">
+              <a href="https://github.com/comphy-lab/soapy" class="edit-link" aria-label="Edit this page on GitHub">
                 <i class="fa-brands fa-github"></i> Edit this page
               </a>
             </div>
